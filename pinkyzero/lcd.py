@@ -8,6 +8,7 @@
     lcd = LCD()
     lcd.fill(0, 0, 40)                 # 남색으로 채우기
     lcd.image("face.png")             # 파일/PIL/ndarray 를 화면에
+    lcd.set_spi_hz(20_000_000)        # 화면 SPI 클럭 (기본 10MHz)
     lcd.enable(True)                  # 터치 측정 ON
     print(lcd.wait_touch())           # 터치 대기 → {touch,x,y,gesture}
     lcd.emotion("hello", loop=False)  # 표정 한 번만 ("첫인사" 도 된다)
@@ -227,6 +228,19 @@ class LCD:
         b = arr[:, :, 2] >> 3
         v = (r | g | b).astype(">u2")
         return v.tobytes(), arr.shape[1], arr.shape[0]
+
+    # ---------------- SPI 클럭 ----------------
+    def set_spi_hz(self, hz):
+        """화면 SPI 클럭 설정 [Hz]. 1_000_000 ~ 40_000_000, 기본 10_000_000(10MHz).
+
+        높이면 화면이 빨리 그려진다. 로봇 서버를 다시 켜면 기본값(10MHz)으로
+        돌아간다.
+        """
+        return client().call("lcd.set_spi_hz", hz=int(hz))
+
+    def get_spi_hz(self):
+        """현재 화면 SPI 클럭 [Hz]."""
+        return client().call("lcd.get_spi_hz")
 
     def close(self):
         try:

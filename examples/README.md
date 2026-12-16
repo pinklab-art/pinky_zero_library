@@ -8,7 +8,7 @@ pip install -e ..          # 저장소 루트의 pinkyzero 설치 (필요 시)
 ```
 - 로봇에서 `pinky_server.py`가 떠 있어야 함 (`ws://<로봇IP>:8765`).
 - **IMU·카메라는 부팅 시 OFF** → 읽기 전에 `pinkyzero.enable_imu()` / `Camera().start()` 로 켠다.
-  보드 그룹(배터리·IR·모션·버튼)은 로봇이 부팅부터 켜 두므로 켤 필요가 없다.
+  보드 그룹(배터리·IR·버튼)은 로봇이 부팅부터 켜 두므로 켤 필요가 없다.
   (`Motor`/`LCD`는 생성 시 필요한 측정을 알아서 켬.)
 
 ## 실행
@@ -40,7 +40,7 @@ jupyter notebook pinky_examples.ipynb
 | 파일 | 내용 | 주의 |
 |---|---|---|
 | `00_quickstart.py` | 연결 + 센서 켜고 배터리/방위 읽기 | |
-| `01_sensors.py` | 배터리·바닥/거리IR·모션·버튼·엔코더 루프 | |
+| `01_sensors.py` | 배터리·바닥/거리IR·버튼·엔코더 루프 | |
 | `02_imu.py` | IMU 방위/자세/자이로 | |
 | `03_motor.py` | 전진·회전 + 엔코더/회전수 | **바퀴 띄우고!** |
 | `04_led.py` | LED 고정/깜빡임/디밍 | |
@@ -51,5 +51,6 @@ jupyter notebook pinky_examples.ipynb
 | `09_mic_speaker.py` | 녹음/재생/톤/레벨 | 오디오 오버레이 필요 |
 | `10_gesture.py` | 터치 제스처(스와이프/탭) 인식 | 로봇 전원 ON |
 | `11_vision.py` | `read_array()` → 필터 5종을 한 창에 나란히 (`s` 로 저장) | |
+| `12_lcd_spi.py` | LCD SPI 클럭 확인·변경, 클럭별 화면 채우기 시간 비교 | 로봇 전원 ON |
 
-> ⚠️ `06/07`(LCD·터치)은 로봇 전원이 ON이어야 한다.
+> ⚠️ `06/07/12`(LCD·터치)는 로봇 전원이 ON이어야 한다.

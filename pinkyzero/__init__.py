@@ -23,7 +23,6 @@ _FUNCS = ["DEFAULT_HOST", "connect", "disconnect", "client",
 _LAZY = {
     "Battery": ".battery",
     "IR": ".ir",
-    "Motion": ".motion",
     "Button": ".button",
     "IMU": ".imu",
     "Motor": ".motor",
@@ -40,7 +39,6 @@ __all__ = list(_LAZY) + _FUNCS
 if TYPE_CHECKING:
     from .battery import Battery
     from .ir import IR
-    from .motion import Motion
     from .button import Button
     from .imu import IMU
     from .motor import Motor

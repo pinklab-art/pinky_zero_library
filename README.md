@@ -78,14 +78,13 @@ pinkyzero.connect("localhost")
 |---|---|
 | `Battery` | `get_voltage()` `get_percentage()` |
 | `IR` | `read_floor()`[5] `read_range()`[4] `read()` |
-| `Motion` | `read()` → (dx, dy) |
 | `Button` | `read()`[3] `is_pressed(i)` |
 | `IMU` | `enable()` `is_enabled()` `read_euler()` `heading()` `read_gyro()` `read_accel()` `calibration_status()` `calibrate()` `read()` |
 | `Motor` | `enable()` `set_rpm(l, r)` `stop()` `get_rpm()` `get_encoder()` `get_revolutions()` |
 | `LED` | `set_color(r,g,b)` `blink()` `dimming()` `off()` |
 | `Buzzer` | `play(freq, ms)` `beep(count=)` `note('C5' / '도' / 'do')` `melody()` `off()` |
 | `Camera` | `start(fps)` `stop()` `read()` `read_array()` `snapshot()` `set_callback()` |
-| `LCD` | `fill(r,g,b)` `clear()` `image(img)` `backlight()` `on()` `off()` |
+| `LCD` | `fill(r,g,b)` `clear()` `image(img)` `backlight()` `on()` `off()` `set_spi_hz(hz)` `get_spi_hz()` |
 | `LCD` 터치 | `enable()` `read_touch()` `touched()` `read_gesture()` `wait_touch()` `wait_gesture()` |
 | `Mic` | `record(sec, path)` `record_bytes(sec)` `level()` `set_gain()` `get_gain()` |
 | `Speaker` | `play(path)` `tone(freq, sec, vol)` `beep()` `stop()` `is_playing()` `set_volume()` `get_volume()` |
